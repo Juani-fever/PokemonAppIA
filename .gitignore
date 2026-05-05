@@ -1,0 +1,24 @@
+# 🔥 Python
+venv310/
+__pycache__/
+*.pyc
+
+# 🔥 FastAPI / backend
+pokemon_server/venv310/
+pokemon_server/uploads/
+pokemon_server/__pycache__/
+pokemon_server/*.db
+
+# 🔥 IA / archivos pesados
+pokemon_server/embeddings/
+pokemon_server/data/
+
+# 🔥 Flutter
+pokemon_app/build/
+pokemon_app/.dart_tool/
+pokemon_app/.idea/
+pokemon_app/.vscode/
+
+# 🔥 sistema
+.DS_Store
+Thumbs.db
