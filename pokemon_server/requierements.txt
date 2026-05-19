@@ -1,7 +1,11 @@
 fastapi
 uvicorn
-tensorflow
-numpy
-scikit-learn
-pillow
 python-multipart
+
+numpy
+pillow
+
+tflite-runtime
+
+python-dotenv
+requestss

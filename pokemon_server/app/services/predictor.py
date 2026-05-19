@@ -1,32 +1,43 @@
-import os
 import pickle
 import numpy as np
-from sklearn.metrics.pairwise import cosine_similarity
 
-from app.services.ia_model import model
+from app.services.tflite_model import generar_embedding
 from app.utils.image_utils import cargar_imagen
 
 EMBEDDINGS_PATH = "embeddings/embeddings.pkl"
 
-# cargar embeddings
 with open(EMBEDDINGS_PATH, "rb") as f:
     database = pickle.load(f)
 
 
+def cosine_sim(a, b):
+    return np.dot(a, b) / (
+        np.linalg.norm(a) * np.linalg.norm(b)
+    )
+
+
 def get_embedding(img_path):
+
     img = cargar_imagen(img_path)
-    emb = model.predict(img)
-    return emb[0]
+
+    return generar_embedding(img)
+
 
 def predecir(img_path):
+
     emb = get_embedding(img_path)
 
     resultados = []
 
     for nombre, emb_db in database.items():
-        sim = cosine_similarity([emb], [emb_db])[0][0]
-        resultados.append((nombre, sim))
 
-    resultados.sort(key=lambda x: x[1], reverse=True)
+        sim = cosine_sim(emb, emb_db)
+
+        resultados.append((nombre, float(sim)))
+
+    resultados.sort(
+        key=lambda x: x[1],
+        reverse=True
+    )
 
     return resultados[:3]
